@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechDesk — Sistema de Chamados</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <span class="brand-name">TechDesk</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="chamados">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Chamados
+        </button>
+        <button class="nav-item" data-view="novo">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Novo Chamado
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="avatar">TB</div>
+          <div>
+            <p class="user-name">Thiago Bondavalli</p>
+            <p class="user-role">Técnico</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- DASHBOARD VIEW -->
+      <div class="view active" id="view-dashboard">
+        <header class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="subtitle">Visão geral dos chamados técnicos</p>
+          </div>
+          <span class="date-badge" id="current-date"></span>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Total de Chamados</span>
+            <span class="stat-number" id="stat-total">0</span>
+          </div>
+          <div class="stat-card stat-aberto">
+            <span class="stat-label">Em Aberto</span>
+            <span class="stat-number" id="stat-aberto">0</span>
+          </div>
+          <div class="stat-card stat-andamento">
+            <span class="stat-label">Em Andamento</span>
+            <span class="stat-number" id="stat-andamento">0</span>
+          </div>
+          <div class="stat-card stat-concluido">
+            <span class="stat-label">Concluídos</span>
+            <span class="stat-number" id="stat-concluido">0</span>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Chamados Recentes</h2>
+        </div>
+        <div id="recentes-list" class="ticket-list"></div>
+      </div>
+
+      <!-- CHAMADOS VIEW -->
+      <div class="view" id="view-chamados">
+        <header class="page-header">
+          <div>
+            <h1>Chamados</h1>
+            <p class="subtitle">Gerencie todos os chamados técnicos</p>
+          </div>
+          <div class="filter-bar">
+            <select id="filtro-status" class="select-input">
+              <option value="todos">Todos os status</option>
+              <option value="Aberto">Aberto</option>
+              <option value="Em Andamento">Em Andamento</option>
+              <option value="Concluído">Concluído</option>
+            </select>
+            <select id="filtro-prioridade" class="select-input">
+              <option value="todos">Todas as prioridades</option>
+              <option value="Alta">Alta</option>
+              <option value="Média">Média</option>
+              <option value="Baixa">Baixa</option>
+            </select>
+          </div>
+        </header>
+        <div id="chamados-list" class="ticket-list"></div>
+      </div>
+
+      <!-- NOVO CHAMADO VIEW -->
+      <div class="view" id="view-novo">
+        <header class="page-header">
+          <div>
+            <h1>Novo Chamado</h1>
+            <p class="subtitle">Registre um novo chamado técnico</p>
+          </div>
+        </header>
+
+        <div class="form-card">
+          <div class="form-group">
+            <label>Título do chamado</label>
+            <input type="text" id="form-titulo" class="text-input" placeholder="Ex: Câmera do setor 2 sem imagem" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cliente / Local</label>
+              <input type="text" id="form-cliente" class="text-input" placeholder="Nome do cliente ou endereço" />
+            </div>
+            <div class="form-group">
+              <label>Contato</label>
+              <input type="text" id="form-contato" class="text-input" placeholder="Telefone ou e-mail" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Categoria</label>
+              <select id="form-categoria" class="select-input full">
+                <option value="">Selecione...</option>
+                <option>CFTV</option>
+                <option>Alarme</option>
+                <option>Portão Eletrônico</option>
+                <option>Portaria Remota</option>
+                <option>Elétrica</option>
+                <option>Informática</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Prioridade</label>
+              <select id="form-prioridade" class="select-input full">
+                <option value="">Selecione...</option>
+                <option>Alta</option>
+                <option>Média</option>
+                <option>Baixa</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Descrição do problema</label>
+            <textarea id="form-descricao" class="textarea-input" rows="4" placeholder="Descreva o problema detalhadamente..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Técnico responsável</label>
+            <input type="text" id="form-tecnico" class="text-input" value="Thiago Bondavalli" />
+          </div>
+          <div class="form-actions">
+            <button class="btn-secondary" onclick="clearForm()">Limpar</button>
+            <button class="btn-primary" onclick="salvarChamado()">Registrar Chamado</button>
+          </div>
+          <div id="form-feedback" class="feedback hidden"></div>
+        </div>
+      </div>
+
+      <!-- DETALHE MODAL -->
+      <div class="modal-overlay hidden" id="modal-overlay" onclick="closeModal(event)">
+        <div class="modal">
+          <div class="modal-header">
+            <div>
+              <h3 id="modal-titulo"></h3>
+              <p id="modal-id" style="font-size:12px; color:#888; margin:2px 0 0;"></p>
+            </div>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+          </div>
+          <div class="modal-body">
+            <div class="modal-meta">
+              <span class="badge" id="modal-status-badge"></span>
+              <span class="badge badge-prioridade" id="modal-prioridade-badge"></span>
+              <span class="badge badge-cat" id="modal-categoria-badge"></span>
+            </div>
+            <div class="modal-grid">
+              <div class="modal-field"><span class="field-label">Cliente</span><span id="modal-cliente"></span></div>
+              <div class="modal-field"><span class="field-label">Contato</span><span id="modal-contato"></span></div>
+              <div class="modal-field"><span class="field-label">Técnico</span><span id="modal-tecnico"></span></div>
+              <div class="modal-field"><span class="field-label">Aberto em</span><span id="modal-data"></span></div>
+            </div>
+            <div class="modal-descricao">
+              <span class="field-label">Descrição</span>
+              <p id="modal-descricao"></p>
+            </div>
+            <div class="modal-actions">
+              <select id="modal-status-select" class="select-input full">
+                <option value="Aberto">Aberto</option>
+                <option value="Em Andamento">Em Andamento</option>
+                <option value="Concluído">Concluído</option>
+              </select>
+              <button class="btn-primary" onclick="atualizarStatus()">Atualizar Status</button>
+              <button class="btn-danger" onclick="excluirChamado()">Excluir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
